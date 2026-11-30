@@ -74,6 +74,8 @@ claude-credito --credit-store-key   # asks for your Console API key, hidden
 claude-credito --credit-status
 ```
 
+Skill only (any agent): `npx skills add lucas-saldanha-werneck/api-credit`
+
 The key goes to the macOS Keychain; on other systems, to `~/.config/claude-credito/key` (mode 600).
 It is never written to the log.
 
