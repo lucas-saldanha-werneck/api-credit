@@ -2,6 +2,9 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-06
+- Shorter skill, same behaviour: `skills/api-credit/SKILL.md` went from 6,869 to about 3,900 characters. Sections that repeated the steps (Purpose, Find the command, Check the state, Examples, Prerequisites, Limitations, Troubleshooting) were merged into the numbered steps. The command is unchanged.
+
 ## [0.3.0] - 2026-11-21
 - Preflight: before a real call, a 1-token request (`claude-haiku-5-5`) checks the key. A credit/key refusal there sends the call straight to the subscription, with no error for the caller and nothing to repeat (works with tools, `--no-session-persistence`, any output format). An OK is cached `CLAUDE_CREDITO_PREFLIGHT_S` seconds (default 600). Network errors, 429 and 5xx do not count as a refusal. `CLAUDE_CREDITO_PREFLIGHT=off` disables it.
 - Default pause is now 24 h (`CLAUDE_CREDITO_PAUSE_S=86400`): the API is checked once a day, and used again by itself when the credit is back.
