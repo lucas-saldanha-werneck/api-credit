@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-11-27
+- Long-lived subscription token: `claude-credito --credit-store-oauth` copies a token made by `claude setup-token` (printed by `CLAUDE_CREDITO_OAUTH_COMMAND`) to the macOS Keychain. Every `-p` call that goes to the subscription (no key, API paused, API refused, `CLAUDE_CREDITO=off`) then runs with `CLAUDE_CODE_OAUTH_TOKEN`, so scripts do not depend on the interactive login expiring. A token the caller already set is kept. `CLAUDE_CREDITO_OAUTH=off` turns it off.
+- That token has no claude.ai connectors and no Remote Control, and `claude --bare` ignores it. Calls without `-p` never get it.
+- `--credit-status` shows whether the token is stored (never the token). The log marks those calls with `[1y token]`.
+
 ## [0.3.1] - 2026-12-06
 - Shorter skill, same behaviour: `skills/api-credit/SKILL.md` went from 6,869 to about 3,900 characters. Sections that repeated the steps (Purpose, Find the command, Check the state, Examples, Prerequisites, Limitations, Troubleshooting) were merged into the numbered steps. The command is unchanged.
 
